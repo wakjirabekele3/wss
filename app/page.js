@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import Text from "@/components/Text";
 import { getAllCourses } from "@/queries/courses";
@@ -10,7 +9,10 @@ async function CoursesData() {
 
   const courses = await getAllCourses();
 
-  console.log("Courses:", courses);
+  //console.log(courses);
+  // console.log(courses[0]?.instructor?.socialMedia);
+  // console.log(courses[0]?.testimonials);
+  // console.log(courses[0]?.modules);
 
   return <Text />;
 }

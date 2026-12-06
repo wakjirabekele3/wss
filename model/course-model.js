@@ -24,9 +24,7 @@ const courseSchema = new Schema(
 
     modules: [
       {
-        type: [Schema.ObjectId],
-        ref: "Module",
-        required: true,
+        type: [Schema.ObjectId],ref: "Module", required: true,
       },
     ],
 
@@ -42,21 +40,11 @@ const courseSchema = new Schema(
       default: true,
     },
 
-    category: { type: Schema.ObjectId, ref: "Category"},
+    category: { type: Schema.ObjectId, ref: "Category" },
 
-    instructor: {
-      type: Schema.ObjectId,
-      ref: "User",
-      required: true,
-    },
+    instructor: { type: Schema.ObjectId, ref: "User" },
 
-    testimonials: [
-      {
-        type: Schema.ObjectId,
-        ref: "Testimonial",
-        required: true,
-      },
-    ],
+    testimonials: [{ type: Schema.ObjectId, ref: "Testimonial" }],
 
     quizSet: {
       type: Schema.ObjectId,
@@ -95,4 +83,5 @@ courseSchema.pre("save", function () {
   this.modifiedOn = new Date();
 });
 
-export const Course = mongoose.models.Course ?? mongoose.model("Course", courseSchema);
+export const Course =
+  mongoose.models.Course ?? mongoose.model("Course", courseSchema);
