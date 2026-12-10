@@ -182,21 +182,23 @@ const MainNav = ({
 
           {/* Get Started: one dropdown for desktop AND mobile */}
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                className="
-                  h-10 gap-1 rounded-xl px-3 text-sm
-                  bg-gradient-to-r from-cyan-500 to-blue-600
-                  font-semibold text-white shadow-md
-                  transition-all
-                  hover:from-cyan-600 hover:to-blue-700
-                  hover:shadow-lg
-                  sm:gap-2 sm:px-5
-                "
-              >
-                Get Started
-                <ChevronDown className="h-4 w-4" />
-              </Button>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  className="
+                    h-10 gap-1 rounded-xl px-3 text-sm
+                    bg-gradient-to-r from-cyan-500 to-blue-600
+                    font-semibold text-white shadow-md
+                    transition-all
+                    hover:from-cyan-600 hover:to-blue-700
+                    hover:shadow-lg
+                    sm:gap-2 sm:px-5
+                  "
+                />
+              }
+            >
+              Get Started
+              <ChevronDown className="h-4 w-4" />
             </DropdownMenuTrigger>
 
             <DropdownMenuContent
@@ -205,19 +207,21 @@ const MainNav = ({
               className="w-60 rounded-xl p-2 shadow-xl"
             >
               {/* Sign In */}
-              <DropdownMenuItem asChild>
-                <Link
-                  href="/login"
-                  className="flex cursor-pointer items-center gap-3 rounded-lg p-3"
-                >
-                  <LogIn className={`${ICON} text-blue-600`} />
-                  <div className="flex flex-col">
-                    <span className="font-semibold">Sign In</span>
-                    <span className="text-xs text-muted-foreground">
-                      Access your account
-                    </span>
-                  </div>
-                </Link>
+              <DropdownMenuItem
+                render={
+                  <Link
+                    href="/login"
+                    className="flex cursor-pointer items-center gap-3 rounded-lg p-3"
+                  />
+                }
+              >
+                <LogIn className={`${ICON} text-blue-600`} />
+                <div className="flex flex-col">
+                  <span className="font-semibold">Sign In</span>
+                  <span className="text-xs text-muted-foreground">
+                    Access your account
+                  </span>
+                </div>
               </DropdownMenuItem>
 
               <DropdownMenuSeparator />
@@ -235,24 +239,28 @@ const MainNav = ({
                 </DropdownMenuSubTrigger>
 
                 <DropdownMenuSubContent className="w-52 rounded-xl p-2">
-                  <DropdownMenuItem asChild>
-                    <Link
-                      href="/register/student"
-                      className="flex cursor-pointer items-center gap-3 rounded-lg p-3"
-                    >
-                      <GraduationCap className={`${ICON} text-blue-600`} />
-                      Student
-                    </Link>
+                  <DropdownMenuItem
+                    render={
+                      <Link
+                        href="/register/student"
+                        className="flex cursor-pointer items-center gap-3 rounded-lg p-3"
+                      />
+                    }
+                  >
+                    <GraduationCap className={`${ICON} text-blue-600`} />
+                    Student
                   </DropdownMenuItem>
 
-                  <DropdownMenuItem asChild>
-                    <Link
-                      href="/register/instructor"
-                      className="flex cursor-pointer items-center gap-3 rounded-lg p-3"
-                    >
-                      <BriefcaseBusiness className={`${ICON} text-cyan-600`} />
-                      Instructor
-                    </Link>
+                  <DropdownMenuItem
+                    render={
+                      <Link
+                        href="/register/instructor"
+                        className="flex cursor-pointer items-center gap-3 rounded-lg p-3"
+                      />
+                    }
+                  >
+                    <BriefcaseBusiness className={`${ICON} text-cyan-600`} />
+                    Instructor
                   </DropdownMenuItem>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
@@ -261,25 +269,22 @@ const MainNav = ({
 
           {/* Account Avatar - Desktop & Mobile */}
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label="Open account menu"
-                className="
-                  flex shrink-0 items-center justify-center
-                  rounded-full outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-blue-500
-                "
-              >
-                <Avatar className="h-9 w-9 border border-border">
-                  <AvatarImage
-                    src={user?.image || "https://github.com/shadcn.png"}
-                    alt={user?.name || "User profile"}
-                  />
-                  <AvatarFallback>{getInitials(user?.name)}</AvatarFallback>
-                </Avatar>
-              </button>
+            <DropdownMenuTrigger
+              aria-label="Open account menu"
+              className="
+                flex shrink-0 items-center justify-center
+                rounded-full outline-none
+                focus-visible:ring-2
+                focus-visible:ring-blue-500
+              "
+            >
+              <Avatar className="h-9 w-9 border border-border">
+                <AvatarImage
+                  src={user?.image || "https://github.com/shadcn.png"}
+                  alt={user?.name || "User profile"}
+                />
+                <AvatarFallback>{getInitials(user?.name)}</AvatarFallback>
+              </Avatar>
             </DropdownMenuTrigger>
 
             <DropdownMenuContent
@@ -287,16 +292,18 @@ const MainNav = ({
               sideOffset={8}
               className="w-56 rounded-xl p-2 shadow-lg"
             >
-              <DropdownMenuItem asChild>
-                <Link href="/account">My Profile</Link>
+              <DropdownMenuItem render={<Link href="/account" />}>
+                My Profile
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/account/enrolled-courses">My Courses</Link>
+              <DropdownMenuItem
+                render={<Link href="/account/enrolled-courses" />}
+              >
+                My Courses
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/account/testimonials">
-                  Testimonials &amp; Certificates
-                </Link>
+              <DropdownMenuItem
+                render={<Link href="/account/testimonials" />}
+              >
+                Testimonials &amp; Certificates
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

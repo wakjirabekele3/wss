@@ -23,7 +23,7 @@ const MainLayout = ({ children }) => {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 pt-20">
+      <main className="flex-1 pt-20 flex flex-col">
         {children}
       </main>
 
